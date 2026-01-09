@@ -1,0 +1,68 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Coworking Space Management</h1>
+    <p class="lead">
+        A simple Razor Pages application for managing <strong>Members</strong>, <strong>Spaces</strong>, and <strong>Equipment</strong>.
+    </p>
+</div>
+
+<hr />
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Members</h5>
+                <p class="card-text">
+                    Manage coworking members: name, phone number, and department selection (IT/HR/Management/Collection).
+                </p>
+                <a class="btn btn-primary" asp-page="/Members/Index">Open Members</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Spaces</h5>
+                <p class="card-text">
+                    Manage available spaces: desk or meeting room, capacity, and basic details.
+                </p>
+                <a class="btn btn-primary" asp-page="/Spaces/Index">Open Spaces</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Equipment (Admin only)</h5>
+                <p class="card-text">
+                    Track equipment inventory and condition. Access is restricted to administrators.
+                </p>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-primary" asp-page="/Equipmeent/Index">Open Equipment</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-secondary disabled" href="#">Admin access required</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h4>How to use</h4>
+    <ul>
+        <li>Login using your account (Identity).</li>
+        <li>Use the navigation bar to access Members and Spaces.</li>
+        <li>Equipment is visible only if you have the <strong>Admin</strong> role.</li>
+    </ul>
+</div>
